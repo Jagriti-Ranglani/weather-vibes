@@ -7,10 +7,14 @@ function App() {
 	const [weather, setWeather] = useState(null)
 
 	useEffect(() => {
-		fetch(`https://api.openweathermap.org/data/2.5/weather?q=${CITY}&appid=${API_KEY}&units=metric`)
-			.then((res) => res.json())
-			.then((data) => setWeather(data))
+		// Async/Await Function 
+		async function fetchWeather() {
+			const res = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${CITY}&appid=${API_KEY}&units=metric`);
+			const data = await res.json();
+			setWeather(data);
+		}
 
+		fetchWeather();
 	}, [])
 
 	if (!weather) return <div>Loading....</div>
